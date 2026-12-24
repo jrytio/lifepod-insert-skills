@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+work/
+*.heic
+*.jpg
+!assets/*.jpg

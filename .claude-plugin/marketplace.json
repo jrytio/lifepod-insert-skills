@@ -1,0 +1,17 @@
+{
+  "name": "lifepod-insert-skills",
+  "owner": {
+    "name": "jrytio"
+  },
+  "metadata": {
+    "description": "Claude Code skills for designing 3D-printed Vaultek LifePod inserts."
+  },
+  "plugins": [
+    {
+      "name": "lifepod-1-insert-template",
+      "source": "./plugins/lifepod-1-insert-template",
+      "description": "Design a custom 3D-printed insert for a Vaultek LifePod 1.0: outline, photo tracing, layout, fit tests and a two-filament 3MF for a Bambu P1S with AMS.",
+      "license": "CC-BY-NC-SA-4.0"
+    }
+  ]
+}

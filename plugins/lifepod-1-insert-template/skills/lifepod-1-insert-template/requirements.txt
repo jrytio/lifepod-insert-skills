@@ -1,0 +1,6 @@
+# Python libraries for the scripts. Installed only into this skill's own .venv folder (see SKILL.md).
+numpy>=1.24
+shapely>=2.0
+opencv-python-headless>=4.8
+matplotlib>=3.7
+manifold3d>=2.4

@@ -1,0 +1,16 @@
+{
+  "name": "lifepod-1-insert-template",
+  "description": "Design a custom 3D-printed insert for a Vaultek LifePod 1.0: outline, photo tracing, layout, fit tests and a two-filament 3MF for a Bambu P1S with AMS.",
+  "author": {
+    "name": "jrytio"
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "repository": "https://github.com/jrytio/lifepod-insert-skills",
+  "keywords": [
+    "3d-printing",
+    "vaultek",
+    "lifepod",
+    "insert",
+    "bambu"
+  ]
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifePod insert skill</title>
+<meta name="claude:search" content="A one-page visual overview of a Claude skill for designing a 3D-printed insert for a Vaultek LifePod 1.0 case. It shows the six-step process from gathering outlines to the final print, what files and scripts the skill includes, the key design numbers, and the base pattern options. Blue and black engineering-datasheet style with drawings of the pod outline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#10131c,#e9ecf5);--soft:light-dark(#4a5162,#a3abc0);--zone:light-dark(#eef2ff,#141a2e);--blue:#1f5fd0;--black:#1a1a1a;--line:light-dark(#d6dcef,#262e4a);--acc:#ff5c3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600;margin-bottom:20px}
+h3{font-size:18px;font-weight:600;margin-bottom:6px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--blue);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p.lede{font-size:18px;margin-top:16px;max-width:34em;color:#e4ebff}
+.hero ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.hero li{padding-left:22px;position:relative;color:#fff}
+.hero li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:#fff;border-radius:2px}
+.hero svg{width:100%;max-height:440px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--zone);border-radius:10px;padding:18px;display:grid;grid-template-rows:auto auto 1fr;gap:6px}
+.step .n{font:700 34px/1 "Space Grotesk",sans-serif;color:var(--blue)}
+.step p{color:var(--soft);font-size:15px}
+.step svg{width:100%;height:150px;margin-top:10px;align-self:end}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.kit ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.kit li{border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.kit code{font:500 14px/1.3 "Space Grotesk",monospace;color:var(--blue);display:block}
+.kit span{color:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.num{background:var(--bg);padding:18px}
+.num b{display:block;font:700 30px/1.05 "Space Grotesk",sans-serif;color:var(--ink)}
+.num b em{font-style:normal;color:var(--blue)}
+.num span{font-size:14px;color:var(--soft)}
+.num small{display:block;font-size:13px;color:var(--acc);margin-top:4px}
+.pats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pat svg{width:100%;aspect-ratio:1;border-radius:10px;display:block}
+.pat h3{margin-top:10px}
+.pat p{font-size:14px;color:var(--soft)}
+.foot{background:var(--black);color:#d9dce6}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.foot h3{color:#fff}
+.foot pre{background:#000;color:#cfe0ff;padding:12px;border-radius:8px;font-size:14px;margin:8px 0 0;overflow-x:auto}
+.foot p{font-size:15px}
+@media(max-width:860px){.hero,.foot .wrap{grid-template-columns:minmax(0,1fr)}.steps,.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.nums,.pats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps,.kit{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="band top">
+ <div class="wrap hero">
+  <div>
+   <h1>Design a LifePod 1.0 insert around your own gear</h1>
+   <p class="lede">A Claude skill that starts from a boundary already fit-tested in a real pod, gets whatever you carry at true size, and walks to a printable insert for a stock Bambu P1S with AMS.</p>
+   <ul>
+    <li>Pod boundary solved, notch and keypad reliefs included</li>
+    <li>Any items: a handgun, a light and a knife, a med kit, electronics</li>
+    <li>Outlines from a trusted drawing, or grid-sheet photos</li>
+    <li>Cheap fit tests before the long print</li>
+    <li>Base and top in different AMS filaments</li>
+   </ul>
+  </div>
+  <svg id="pod" viewBox="-95 -112 190 224" role="img" aria-label="The LifePod 1.0 insert outline with pockets for a kit pouch, a flashlight, a multitool and a row of round holes, keypad end at the bottom">
+   <path class="o" fill="#163f8f" transform="translate(3 4)"/>
+   <path class="o" fill="#1a1a1a" stroke="#fff" stroke-width="1"/>
+   <g fill="#1f5fd0" stroke="#fff" stroke-width=".8">
+    <rect x="-66" y="-84" width="76" height="96" rx="10"/>
+    <rect x="24" y="-86" width="20" height="74" rx="10"/>
+    <path d="M52 -86 h18 a4 4 0 0 1 4 4 v66 a4 4 0 0 1 -4 4 h-18 a4 4 0 0 1 -4 -4 v-66 a4 4 0 0 1 4 -4z"/>
+    <rect x="-60" y="24" width="60" height="44" rx="6"/>
+   </g>
+   <g fill="#1f5fd0" stroke="#fff" stroke-width=".6" id="holes"></g>
+   <text x="0" y="108" fill="#fff" font-size="7" text-anchor="middle" font-family="Inter,sans-serif">keypad end: notch and reliefs kept as drawn</text>
+   <text x="0" y="-104" fill="#fff" font-size="7" text-anchor="middle" font-family="Inter,sans-serif">154.9 x 201.3 mm, up to 26.1 mm tall</text>
+  </svg>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>The process, in six steps</h2>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--zone)">
+ <div class="wrap">
+  <h2>Key numbers (red notes are not yet proven)</h2>
+  <div class="nums" id="nums"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Base pattern options</h2>
+  <div class="pats" id="pats"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>What's in the skill</h2>
+  <div class="kit" id="kit"></div>
+ </div>
+</section>
+
+<section class="band foot">
+ <div class="wrap">
+  <div>
+   <h3>Install in Claude Code</h3>
+   <pre>/plugin marketplace add jrytio/lifepod-insert-skills
+/plugin install lifepod-1-insert-template@lifepod-insert-skills</pre>
+   <p style="margin-top:10px">Or upload the .skill file in the Claude app under Settings, Capabilities, Skills. Then ask: "Help me design a LifePod 1.0 insert for a flashlight, a multitool and a small first-aid kit."</p>
+  </div>
+  <div>
+   <h3>Credit and license</h3>
+   <p>The boundary started from <a href="https://makerworld.com/en/models/409992-vaultek-lifepod-blank-insert">Vaultek Lifepod Blank Insert</a> by Mike on MakerWorld (CC BY-NC-SA 4.0), then was corrected over three test prints. This skill is shared under the same license: credit, non-commercial, share alike. Not affiliated with Vaultek.</p>
+   <p style="margin-top:10px">Make any firearm safe before photographing it, and keep photos of valuables private: they can show serial numbers.</p>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const O="M-72.1 99.5 L-73.4 97.7 L-74.1 24.9 L-74.8 21.9 L-77.2 16.8 L-77.2 -80.0 L-76.6 -84.6 L-74.9 -88.3 L-71.4 -92.3 L-64.7 -97.5 L-60.1 -100.1 L-55.9 -101.1 L-29.4 -101.7 L33.3 -101.6 L45.1 -101.0 L50.2 -99.2 L54.4 -95.5 L75.1 -68.2 L76.7 -65.2 L77.6 -61.9 L77.7 16.8 L75.3 21.9 L74.6 25.0 L73.6 98.7 L71.9 99.6 L28.5 99.6 L28.5 97.4 L27.6 96.7 L8.6 96.6 L8.0 95.3 L7.0 94.7 L-4.1 94.7 L-5.4 95.3 L-6.0 96.6 L-14.3 96.7 L-14.9 97.4 L-14.9 99.6 L-72.1 99.5Z";
+document.querySelectorAll('#pod .o').forEach(p=>p.setAttribute('d',O));
+let h='';for(let i=0;i<4;i++)for(let j=0;j<3;j++)h+=`<circle cx="${28+i*12}" cy="${2+j*12}" r="5"/>`;
+document.getElementById('holes').innerHTML=h;
+const mini=(inner)=>`<svg viewBox="-82 -106 164 212" aria-hidden="true"><path d="${O}" fill="var(--zone)" stroke="var(--line)" stroke-width="3"/>${inner}</svg>`;
+const B='fill="none" stroke="var(--blue)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"';
+const steps=[
+ ["Ask first","Every item and what is attached to it, what is a must-have, small round things to stand in holes, which way things sit, and the filament.",
+  mini(`<g ${B}><path d="M-30 -40 h60 v40 h-30 l-18 18 v-18 h-12z"/></g><circle cx="0" cy="40" r="5" fill="var(--blue)"/>`)],
+ ["Get true-size outlines","Search for a trusted top-view drawing or CAD model first. If none, print the grid sheet and photograph each item; the scripts flatten and trace it.",
+  mini(`<g stroke="var(--line)" stroke-width="1.5">${[-60,-40,-20,0,20,40,60].map(x=>`<path d="M${x} -95v190"/>`).join('')}${[-80,-60,-40,-20,0,20,40,60,80].map(y=>`<path d="M-75 ${y}h150"/>`).join('')}</g><path d="M-40 -55 h50 a8 8 0 0 1 8 8 v70 a8 8 0 0 1 -8 8 h-50 a8 8 0 0 1 -8 -8 v-70 a8 8 0 0 1 8 -8z" fill="#555" /><path d="M-40 -55 h50 a8 8 0 0 1 8 8 v70 a8 8 0 0 1 -8 8 h-50 a8 8 0 0 1 -8 -8 v-70 a8 8 0 0 1 8 -8z" fill="none" stroke="var(--acc)" stroke-width="4"/>`)],
+ ["Agree on a 2D layout","Pockets at true size plus clearance, wall widths as numbers, finger scoops. Moving things now costs seconds.",
+  mini(`<g ${B}><rect x="-60" y="-70" width="70" height="90" rx="6"/><rect x="22" y="-70" width="20" height="60" rx="4"/><rect x="48" y="-70" width="20" height="60" rx="4"/></g><path d="M-50 40 h100" stroke="var(--acc)" stroke-width="4" stroke-dasharray="6 5"/>`)],
+ ["Build and check","Every size a named setting. Check watertight, one body, no wall under 1.2 mm, then look at the render.",
+  mini(`<path d="M-55 -20 l55 -30 l55 30 l-55 30z" fill="var(--blue)"/><path d="M-55 -20 v30 l55 30 v-30z" fill="#163f8f"/><path d="M55 -20 v30 l-55 30 v-30z" fill="var(--ink)" opacity=".75"/><path d="M-25 60 l15 15 l30 -35" fill="none" stroke="var(--acc)" stroke-width="8" stroke-linecap="round"/>`)],
+ ["Fit tests","An open outline frame laid over the items and dropped in the pod, then the bottom 3 mm as a plate. Two walls is fine here.",
+  mini(`<path d="${O}" fill="none" stroke="var(--ink)" stroke-width="5"/><g fill="none" stroke="var(--ink)" stroke-width="5"><rect x="-60" y="-70" width="70" height="90" rx="6"/><rect x="22" y="-70" width="20" height="60" rx="4"/><rect x="48" y="-70" width="20" height="60" rx="4"/><path d="M10 -25 h12 M-25 20 v76 M-77 -25 h17"/></g>`)],
+ ["Final print","One 3MF, base and top as two parts so each takes its own AMS slot. PETG, 3 or 4 walls, stock profiles otherwise.",
+  mini(`<path d="M-60 40 h120 v18 h-120z" fill="var(--blue)"/><path d="M-60 -40 h40 v80 h-40z M-10 -40 h70 v80 h-70z" fill="var(--ink)"/><path d="M-70 49 h-6 M70 49 h6" stroke="var(--acc)" stroke-width="4"/>`)]
+];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]}</div>`).join('');
+const nums=[
+ ["<em>1.25</em> mm","clearance per side around a complex traced shape; 1.0 mm for simple ones",""],
+ ["<em>3</em> mm","minimum wall; thinner becomes a rounded gap",""],
+ ["<em>0.07</em> mm per mm","friction-fit hole taper for any round item; tested at 10.42 to 9.5 mm","print the hole gauge first"],
+ ["<em>26.1</em> mm","tallest height printed so far","lid room above this never measured"],
+ ["<em>2 to 2.5</em> mm","solid base floor, with an 11 mm solid strip at the keypad edge",""],
+ ["<em>2 x walls x 0.4</em>","rib width on a 0.4 nozzle: 1.6, 2.4 or 3.2 mm","estimate for stock Bambu profiles"],
+ ["<em>2</em> then <em>3 to 4</em>","walls: test prints, then the final insert",""],
+ ["<em>PETG</em>","for the insert; PLA only for fit tests (softens in a hot car)","PLA and PETG don't bond to each other"]
+];
+document.getElementById('nums').innerHTML=nums.map(n=>`<div class="num"><b>${n[0]}</b><span>${n[1]}</span>${n[2]?`<small>${n[2]}</small>`:''}</div>`).join('');
+const hex=()=>{let s='';const r=14,dx=21,dy=24.2;for(let i=-1;i<9;i++)for(let j=-1;j<8;j++){const x=i*dx,y=j*dy+(i%2?dy/2:0);let p=[];for(let a=0;a<6;a++){const t=a*Math.PI/3;p.push((x+r*Math.cos(t)).toFixed(1)+','+(y+r*Math.sin(t)).toFixed(1))}s+=`<polygon points="${p.join(' ')}"/>`}return s};
+const scale=()=>{let s='';const R=14;for(let j=12;j>=-1;j--)for(let i=-1;i<8;i++){const x=i*2*R+(j%2?R:0),y=j*R;s+=`<circle cx="${x}" cy="${y}" r="${R-2.5}"/>`}return s};
+const dia=()=>{let s='';const p=22;for(let i=-1;i<16;i++)for(let j=-1;j<9;j++){const x=i*p/2,y=j*p+(i%2?p/2:0);s+=`<polygon points="${x},${y-p/2+3} ${x+p/2-3},${y} ${x},${y+p/2-3} ${x-p/2+3},${y}"/>`}return s};
+const sw=(g)=>`<svg viewBox="0 0 160 160" aria-hidden="true"><rect width="160" height="160" fill="#1f5fd0"/>${g?`<g fill="var(--bg)" stroke="#1f5fd0" stroke-width="5">${g}</g>`:''}</svg>`;
+const pats=[["Hex","15 mm cells, 65% open at 3 walls. The latest insert uses it.",sw(hex())],["Fish scale","7 mm radius, 51% open at 3 walls.",sw(scale())],["Diamond","9 mm cells, 35% open at 3 walls, the stiffest.",sw(dia())],["Solid","No pattern: simplest and strongest.",sw('')]];
+document.getElementById('pats').innerHTML=pats.map(p=>`<div class="pat">${p[2]}<h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+const kit=[["Assets",[["lifepod1-envelope-26.1mm.step / .stl","the space the insert can use"],["lifepod1-outline.dxf / .svg / .csv","the boundary in 2D"],["print-at-100-percent.pdf","grid photo sheet and true-size outline"],["base-patterns.png, outline-drawing.png","pictures to show the user"]]],
+ ["Scripts",[["hole_gauge.py","test block of tapered friction-fit holes"],["two_part_3mf.py","joins base and top into one 3MF for the AMS"],["rectify_photo.py","flattens a grid-sheet photo to 10 px per mm"],["trace_outline.py","traces items to true-size outlines"],["outline_test_frame.py","builds the floorless test frame"],["base_pattern.py","hex, fish scale or diamond base"],["make_template.py","rebuilds the template at any height"]]],
+ ["References",[["photo-guide.md","printing, lighting and shooting the photos"],["design-rules.md","clearances, holes, materials, P1S and AMS setup"],["SKILL.md","the workflow Claude follows"]]]];
+document.getElementById('kit').innerHTML=kit.map(k=>`<div><h3>${k[0]}</h3><ul>${k[1].map(f=>`<li><code>${f[0]}</code><span>${f[1]}</span></li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
